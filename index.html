@@ -1,20 +1,523 @@
 
 
--- อนุญาตให้ anon เข้าถึง schema public
-GRANT USAGE ON SCHEMA public TO anon;
 
--- อนุญาตให้อ่านข้อมูลจากตาราง borrow
-GRANT SELECT ON TABLE public.borrow TO anon;
 
--- เปิดระบบ RLS
-ALTER TABLE public.borrow ENABLE ROW LEVEL SECURITY;
+<!DOCTYPE html>
 
--- ลบ Policy อ่านเดิม (ถ้ามี)
-DROP POLICY IF EXISTS "อ่านได้" ON public.borrow;
+<html lang="th">
 
--- สร้าง Policy สำหรับอ่านข้อมูล
-CREATE POLICY "อ่านได้"
-ON public.borrow
-FOR SELECT
-TO anon
-USING (true);
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ระบบรายการยืมเงิน</title>
+
+<style>
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    margin: 0;
+
+    padding: 20px;
+
+    font-family: Arial, Tahoma, sans-serif;
+
+    background: #f1f5f9;
+
+    color: #1e293b;
+
+}
+
+.container {
+
+    max-width: 1000px;
+
+    margin: auto;
+
+}
+
+.header {
+
+    background: #2563eb;
+
+    color: white;
+
+    padding: 22px;
+
+    border-radius: 14px;
+
+    margin-bottom: 20px;
+
+}
+
+.header h1 {
+
+    margin: 0 0 8px;
+
+    font-size: 25px;
+
+}
+
+.header p {
+
+    margin: 0;
+
+    font-size: 14px;
+
+}
+
+.toolbar {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+
+    flex-wrap: wrap;
+
+}
+
+button {
+
+    background: #2563eb;
+
+    color: white;
+
+    border: none;
+
+    padding: 11px 18px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+}
+
+button:hover {
+
+    background: #1d4ed8;
+
+}
+
+.card {
+
+    background: white;
+
+    padding: 16px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+
+}
+
+.table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 600px;
+
+}
+
+th, td {
+
+    padding: 13px 10px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    text-align: left;
+
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+
+}
+
+th {
+
+    background: #eff6ff;
+
+    color: #1e40af;
+
+}
+
+.status {
+
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+}
+
+.borrowing {
+
+    background: #fef3c7;
+
+    color: #92400e;
+
+}
+
+.returned {
+
+    background: #dcfce7;
+
+    color: #166534;
+
+}
+
+#error {
+
+    display: none;
+
+    background: #fee2e2;
+
+    color: #991b1b;
+
+    border: 1px solid #fca5a5;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    margin-bottom: 15px;
+
+    overflow-wrap: anywhere;
+
+}
+
+#message {
+
+    color: #64748b;
+
+    padding: 15px 0;
+
+    text-align: center;
+
+}
+
+.summary {
+
+    margin-bottom: 15px;
+
+    color: #475569;
+
+    font-size: 14px;
+
+}
+
+@media (max-width: 600px) {
+
+    body {
+
+        padding: 12px;
+
+    }
+
+    .header h1 {
+
+        font-size: 21px;
+
+    }
+
+    .card {
+
+        padding: 10px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>ระบบรายการยืมเงิน</h1>
+
+        <p>Borrow Money Management System</p>
+
+    </div>
+
+    <div id="error">
+
+        <strong>เกิดข้อผิดพลาด!</strong>
+
+        <div id="errorText"></div>
+
+    </div>
+
+    <div class="toolbar">
+
+        <div>
+
+            <strong>รายการยืมเงินทั้งหมด</strong>
+
+        </div>
+
+        <button onclick="loadData()">
+
+            ↻ รีเฟรชข้อมูล
+
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <div class="summary" id="summary">
+
+            กำลังโหลดข้อมูล...
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>จำนวนเงิน</th>
+
+                        <th>ชื่อผู้ยืม</th>
+
+                        <th>สถานะ</th>
+
+                        <th>วันที่ยืม</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="borrowList">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div id="message">กำลังโหลดข้อมูล...</div>
+
+    </div>
+
+</div>
+
+<script>
+
+const SUPABASE_URL =
+
+"https://sbrjlzphjphkztanuotk.supabase.co/rest/v1";
+
+const SUPABASE_KEY =
+
+"sb_publishable_nSphyPkszUtxSergR2fg5w_wlHmUcVt";
+
+const TABLE = "borrow";
+
+async function loadData() {
+
+    const list = document.getElementById("borrowList");
+
+    const errorBox = document.getElementById("error");
+
+    const errorText = document.getElementById("errorText");
+
+    const message = document.getElementById("message");
+
+    const summary = document.getElementById("summary");
+
+    errorBox.style.display = "none";
+
+    list.innerHTML = "";
+
+    message.textContent = "กำลังโหลดข้อมูล...";
+
+    summary.textContent = "";
+
+    try {
+
+        const response = await fetch(
+
+            `${SUPABASE_URL}/${TABLE}?select=*&order=id.desc`,
+
+            {
+
+                method: "GET",
+
+                headers: {
+
+                    "apikey": SUPABASE_KEY,
+
+                    "Authorization": `Bearer ${SUPABASE_KEY}`,
+
+                    "Content-Type": "application/json"
+
+                }
+
+            }
+
+        );
+
+        if (!response.ok) {
+
+            const errorData = await response.text();
+
+            throw new Error(
+
+                `HTTP ${response.status}: ${errorData}`
+
+            );
+
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+
+            throw new Error("รูปแบบข้อมูลที่ได้รับไม่ถูกต้อง");
+
+        }
+
+        summary.textContent =
+
+            `พบรายการทั้งหมด ${data.length} รายการ`;
+
+        if (data.length === 0) {
+
+            message.textContent = "ยังไม่มีรายการยืมเงิน";
+
+            return;
+
+        }
+
+        message.textContent = "";
+
+        data.forEach(row => {
+
+            const tr = document.createElement("tr");
+
+            const statusClass =
+
+                row.status === "คืนแล้ว"
+
+                ? "returned"
+
+                : "borrowing";
+
+            const cells = [
+
+                row.id,
+
+                row.item,
+
+                row.borrower,
+
+                row.status,
+
+                row.created_at
+
+                    ? new Date(row.created_at).toLocaleString("th-TH")
+
+                    : "-"
+
+            ];
+
+            cells.forEach((value, index) => {
+
+                const td = document.createElement("td");
+
+                if (index === 3) {
+
+                    const span = document.createElement("span");
+
+                    span.className = `status ${statusClass}`;
+
+                    span.textContent = value || "-";
+
+                    td.appendChild(span);
+
+                } else {
+
+                    td.textContent =
+
+                        value === null || value === undefined
+
+                        ? "-"
+
+                        : value;
+
+                }
+
+                tr.appendChild(td);
+
+            });
+
+            list.appendChild(tr);
+
+        });
+
+    } catch (error) {
+
+        errorBox.style.display = "block";
+
+        errorText.textContent = error.message;
+
+        message.textContent = "ไม่สามารถโหลดข้อมูลได้";
+
+        summary.textContent = "โหลดข้อมูลไม่สำเร็จ";
+
+        console.error("Supabase Error:", error);
+
+    }
+
+}
+
+// โหลดข้อมูลเมื่อเปิดหน้าเว็บ
+
+loadData();
+
+</script>
+
+</body>
+
+</html>

@@ -3,6 +3,7 @@
 
 
 
+
 <!DOCTYPE html>
 
 <html lang="th">
@@ -105,7 +106,7 @@ button {
 
     border-radius: 9px;
 
-    font-size: 15px;
+    font-size: 14px;
 
     cursor: pointer;
 
@@ -147,7 +148,7 @@ button:disabled {
 
     width: 100%;
 
-    overflow: hidden;
+    overflow-x: auto;
 
 }
 
@@ -185,15 +186,17 @@ th {
 
 }
 
-th:nth-child(1) { width: 8%; }
+th:nth-child(1) { width: 6%; }
 
-th:nth-child(2) { width: 20%; }
+th:nth-child(2) { width: 14%; }
 
-th:nth-child(3) { width: 22%; }
+th:nth-child(3) { width: 17%; }
 
-th:nth-child(4) { width: 16%; }
+th:nth-child(4) { width: 12%; }
 
-th:nth-child(5) { width: 34%; }
+th:nth-child(5) { width: 23%; }
+
+th:nth-child(6) { width: 28%; }
 
 .status {
 
@@ -222,6 +225,52 @@ th:nth-child(5) { width: 34%; }
     background: #dcfce7;
 
     color: #166534;
+
+}
+
+/* ปุ่มจัดการแต่ละรายการ */
+
+.action-buttons {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+}
+
+.action-buttons button {
+
+    padding: 7px 9px;
+
+    font-size: 12px;
+
+    border-radius: 6px;
+
+}
+
+.edit-btn {
+
+    background: #2563eb;
+
+}
+
+.return-btn {
+
+    background: #16a34a;
+
+}
+
+.delete-btn {
+
+    background: #dc2626;
+
+}
+
+.action-buttons button:disabled {
+
+    background: #94a3b8;
 
 }
 
@@ -254,6 +303,114 @@ th:nth-child(5) { width: 34%; }
     padding: 20px 5px;
 
     color: #64748b;
+
+}
+
+/* หน้าต่างแก้ไขข้อมูล */
+
+.modal {
+
+    display: none;
+
+    position: fixed;
+
+    z-index: 1000;
+
+    inset: 0;
+
+    background: rgba(15, 23, 42, 0.55);
+
+    padding: 15px;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+.modal-content {
+
+    background: white;
+
+    width: 100%;
+
+    max-width: 450px;
+
+    padding: 24px;
+
+    border-radius: 14px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+
+}
+
+.modal-content h2 {
+
+    margin-top: 0;
+
+    color: #1e40af;
+
+}
+
+.form-group {
+
+    margin-bottom: 15px;
+
+}
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-weight: bold;
+
+    font-size: 14px;
+
+}
+
+.form-group input,
+
+.form-group select {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+}
+
+.modal-buttons {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+}
+
+.modal-buttons button {
+
+    flex: 1;
+
+}
+
+.cancel-btn {
+
+    background: #64748b;
+
+}
+
+.save-btn {
+
+    background: #16a34a;
 
 }
 
@@ -296,6 +453,22 @@ th:nth-child(5) { width: 34%; }
         font-size: 10px;
 
         padding: 4px 5px;
+
+    }
+
+    .action-buttons {
+
+        flex-direction: column;
+
+    }
+
+    .action-buttons button {
+
+        width: 100%;
+
+        padding: 7px 3px;
+
+        font-size: 11px;
 
     }
 
@@ -363,6 +536,8 @@ th:nth-child(5) { width: 34%; }
 
                         <th>วันที่ยืม</th>
 
+                        <th>จัดการ</th>
+
                     </tr>
 
                 </thead>
@@ -374,6 +549,94 @@ th:nth-child(5) { width: 34%; }
         </div>
 
         <div id="message"></div>
+
+    </div>
+
+</div>
+
+<!-- หน้าต่างแก้ไขข้อมูล -->
+
+<div class="modal" id="editModal">
+
+    <div class="modal-content">
+
+        <h2>แก้ไขรายการยืมเงิน</h2>
+
+        <form id="editForm">
+
+            <input type="hidden" id="editId">
+
+            <div class="form-group">
+
+                <label for="editItem">จำนวนเงิน</label>
+
+                <input
+
+                    type="text"
+
+                    id="editItem"
+
+                    required
+
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="editBorrower">ชื่อผู้ยืม</label>
+
+                <input
+
+                    type="text"
+
+                    id="editBorrower"
+
+                    required
+
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="editStatus">สถานะ</label>
+
+                <select id="editStatus">
+
+                    <option value="ยืมอยู่">ยืมอยู่</option>
+
+                    <option value="คืนแล้ว">คืนแล้ว</option>
+
+                </select>
+
+            </div>
+
+            <div class="modal-buttons">
+
+                <button type="submit" class="save-btn" id="saveBtn">
+
+                    บันทึก
+
+                </button>
+
+                <button
+
+                    type="button"
+
+                    class="cancel-btn"
+
+                    onclick="closeEdit()"
+
+                >
+
+                    ยกเลิก
+
+                </button>
+
+            </div>
+
+        </form>
 
     </div>
 
@@ -396,6 +659,88 @@ const SUPABASE_KEY =
 "sb_publishable_nSphyPkszUtxSergR2fg5w_wlHmUcVt";
 
 const TABLE = "borrow";
+
+// ================================
+
+// ฟังก์ชันแสดง Error
+
+// ================================
+
+function showError(error) {
+
+    const errorBox = document.getElementById("error");
+
+    const errorText = document.getElementById("errorText");
+
+    errorBox.style.display = "block";
+
+    errorText.textContent = error.message;
+
+    console.error("Supabase Error:", error);
+
+}
+
+// ================================
+
+// ฟังก์ชันส่งคำขอไป Supabase
+
+// ================================
+
+async function supabaseRequest(url, options = {}) {
+
+    const response = await fetch(url, {
+
+        ...options,
+
+        headers: {
+
+            "apikey": SUPABASE_KEY,
+
+            "Accept": "application/json",
+
+            ...(options.body ? {
+
+                "Content-Type": "application/json"
+
+            } : {}),
+
+            ...(options.headers || {})
+
+        }
+
+    });
+
+    const result = await response.text();
+
+    if (!response.ok) {
+
+        let errorData;
+
+        try {
+
+            errorData = JSON.parse(result);
+
+        } catch {
+
+            errorData = { message: result };
+
+        }
+
+        throw new Error(
+
+            `HTTP ${response.status}: ${
+
+                errorData.message || result
+
+            }`
+
+        );
+
+    }
+
+    return result ? JSON.parse(result) : null;
+
+}
 
 // ================================
 
@@ -429,57 +774,17 @@ async function loadData() {
 
     try {
 
-        const response = await fetch(
+        const data = await supabaseRequest(
 
             `${SUPABASE_URL}/${TABLE}?select=id,item,borrower,status,created_at&order=id.desc`,
 
             {
 
-                method: "GET",
-
-                headers: {
-
-                    "apikey": SUPABASE_KEY,
-
-                    "Accept": "application/json"
-
-                }
+                method: "GET"
 
             }
 
         );
-
-        const result = await response.text();
-
-        let data;
-
-        try {
-
-            data = JSON.parse(result);
-
-        } catch {
-
-            throw new Error(
-
-                "ไม่สามารถอ่านข้อมูลจาก Supabase ได้: " + result
-
-            );
-
-        }
-
-        if (!response.ok) {
-
-            throw new Error(
-
-                `HTTP ${response.status}: ${
-
-                    data.message || result
-
-                }`
-
-            );
-
-        }
 
         if (!Array.isArray(data)) {
 
@@ -561,25 +866,321 @@ async function loadData() {
 
             tr.appendChild(dateCell);
 
+            // ปุ่มจัดการ
+
+            const actionCell = document.createElement("td");
+
+            const actions = document.createElement("div");
+
+            actions.className = "action-buttons";
+
+            // ปุ่มแก้ไข
+
+            const editBtn = document.createElement("button");
+
+            editBtn.className = "edit-btn";
+
+            editBtn.textContent = "แก้ไข";
+
+            editBtn.addEventListener("click", () => {
+
+                openEdit(row);
+
+            });
+
+            actions.appendChild(editBtn);
+
+            // ปุ่มคืนแล้ว
+
+            const returnBtn = document.createElement("button");
+
+            returnBtn.className = "return-btn";
+
+            returnBtn.textContent =
+
+                row.status === "คืนแล้ว"
+
+                    ? "คืนแล้ว"
+
+                    : "คืนแล้ว";
+
+            returnBtn.disabled = row.status === "คืนแล้ว";
+
+            returnBtn.addEventListener("click", () => {
+
+                markReturned(row.id);
+
+            });
+
+            actions.appendChild(returnBtn);
+
+            // ปุ่มลบ
+
+            const deleteBtn = document.createElement("button");
+
+            deleteBtn.className = "delete-btn";
+
+            deleteBtn.textContent = "ลบ";
+
+            deleteBtn.addEventListener("click", () => {
+
+                deleteRecord(row.id);
+
+            });
+
+            actions.appendChild(deleteBtn);
+
+            actionCell.appendChild(actions);
+
+            tr.appendChild(actionCell);
+
             list.appendChild(tr);
 
         });
 
     } catch (error) {
 
-        errorBox.style.display = "block";
-
-        errorText.textContent = error.message;
+        showError(error);
 
         message.textContent = "ไม่สามารถโหลดข้อมูลได้";
 
         summary.textContent = "โหลดข้อมูลไม่สำเร็จ";
 
-        console.error("Supabase Error:", error);
-
     } finally {
 
         refreshBtn.disabled = false;
+
+    }
+
+}
+
+// ================================
+
+// เปิดฟอร์มแก้ไขพร้อมข้อมูลเดิม
+
+// ================================
+
+function openEdit(row) {
+
+    document.getElementById("editId").value = row.id;
+
+    document.getElementById("editItem").value = row.item ?? "";
+
+    document.getElementById("editBorrower").value =
+
+        row.borrower ?? "";
+
+    document.getElementById("editStatus").value =
+
+        row.status ?? "ยืมอยู่";
+
+    document.getElementById("editModal").style.display = "flex";
+
+}
+
+// ================================
+
+// ปิดฟอร์มแก้ไข
+
+// ================================
+
+function closeEdit() {
+
+    document.getElementById("editModal").style.display = "none";
+
+}
+
+// ================================
+
+// บันทึกการแก้ไขข้อมูล
+
+// ================================
+
+document.getElementById("editForm").addEventListener(
+
+    "submit",
+
+    async function(event) {
+
+        event.preventDefault();
+
+        const id = document.getElementById("editId").value;
+
+        const item = document.getElementById("editItem").value.trim();
+
+        const borrower = document.getElementById("editBorrower").value.trim();
+
+        const status = document.getElementById("editStatus").value;
+
+        const saveBtn = document.getElementById("saveBtn");
+
+        if (!item || !borrower) {
+
+            alert("กรุณากรอกข้อมูลให้ครบถ้วน");
+
+            return;
+
+        }
+
+        saveBtn.disabled = true;
+
+        saveBtn.textContent = "กำลังบันทึก...";
+
+        try {
+
+            await supabaseRequest(
+
+                `${SUPABASE_URL}/${TABLE}?id=eq.${encodeURIComponent(id)}`,
+
+                {
+
+                    method: "PATCH",
+
+                    headers: {
+
+                        "Prefer": "return=minimal"
+
+                    },
+
+                    body: JSON.stringify({
+
+                        item: item,
+
+                        borrower: borrower,
+
+                        status: status
+
+                    })
+
+                }
+
+            );
+
+            closeEdit();
+
+            await loadData();
+
+            alert("แก้ไขข้อมูลสำเร็จ");
+
+        } catch (error) {
+
+            showError(error);
+
+        } finally {
+
+            saveBtn.disabled = false;
+
+            saveBtn.textContent = "บันทึก";
+
+        }
+
+    }
+
+);
+
+// ================================
+
+// เปลี่ยนสถานะเป็นคืนแล้ว
+
+// ================================
+
+async function markReturned(id) {
+
+    if (!confirm("ยืนยันว่ารายการนี้คืนเงินแล้วใช่หรือไม่?")) {
+
+        return;
+
+    }
+
+    try {
+
+        await supabaseRequest(
+
+            `${SUPABASE_URL}/${TABLE}?id=eq.${encodeURIComponent(id)}`,
+
+            {
+
+                method: "PATCH",
+
+                headers: {
+
+                    "Prefer": "return=minimal"
+
+                },
+
+                body: JSON.stringify({
+
+                    status: "คืนแล้ว"
+
+                })
+
+            }
+
+        );
+
+        await loadData();
+
+        alert("เปลี่ยนสถานะเป็นคืนแล้วสำเร็จ");
+
+    } catch (error) {
+
+        showError(error);
+
+    }
+
+}
+
+// ================================
+
+// ลบข้อมูล
+
+// ================================
+
+async function deleteRecord(id) {
+
+    const confirmed = confirm(
+
+        "คุณต้องการลบรายการยืมเงิน ID " +
+
+        id +
+
+        " ใช่หรือไม่?\n\nเมื่อลบแล้วจะไม่สามารถกู้คืนได้"
+
+    );
+
+    if (!confirmed) {
+
+        return;
+
+    }
+
+    try {
+
+        await supabaseRequest(
+
+            `${SUPABASE_URL}/${TABLE}?id=eq.${encodeURIComponent(id)}`,
+
+            {
+
+                method: "DELETE",
+
+                headers: {
+
+                    "Prefer": "return=minimal"
+
+                }
+
+            }
+
+        );
+
+        await loadData();
+
+        alert("ลบรายการสำเร็จ");
+
+    } catch (error) {
+
+        showError(error);
 
     }
 

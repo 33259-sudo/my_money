@@ -20,6 +20,16 @@
 
 }
 
+html, body {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    overflow-x: hidden;
+
+}
+
 body {
 
     margin: 0;
@@ -41,6 +51,8 @@ body {
     max-width: 1100px;
 
     margin: auto;
+
+    min-width: 0;
 
 }
 
@@ -106,6 +118,8 @@ button {
 
     cursor: pointer;
 
+    min-height: 44px;
+
 }
 
 button:disabled {
@@ -128,6 +142,8 @@ button:disabled {
 
     width: 100%;
 
+    min-width: 0;
+
 }
 
 .summary {
@@ -144,7 +160,9 @@ button:disabled {
 
     width: 100%;
 
-    overflow-x: auto;
+    min-width: 0;
+
+    overflow: visible;
 
 }
 
@@ -354,6 +372,8 @@ th:nth-child(6) { width: 28%; }
 
     border-radius: 12px;
 
+    min-width: 0;
+
 }
 
 .search-panel.active {
@@ -369,6 +389,12 @@ th:nth-child(6) { width: 28%; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     gap: 14px;
+
+}
+
+.search-group {
+
+    min-width: 0;
 
 }
 
@@ -390,6 +416,10 @@ th:nth-child(6) { width: 28%; }
 
     width: 100%;
 
+    max-width: 100%;
+
+    min-width: 0;
+
     padding: 12px;
 
     border: 1px solid #cbd5e1;
@@ -399,8 +429,6 @@ th:nth-child(6) { width: 28%; }
     background: white;
 
     font-size: 15px;
-
-    min-width: 0;
 
 }
 
@@ -451,8 +479,6 @@ th:nth-child(6) { width: 28%; }
     font-size: 14px;
 
 }
-
-/* ไฮไลต์คำค้น */
 
 mark {
 
@@ -576,6 +602,12 @@ mark {
 
 }
 
+/* =================================
+
+   หน้าจอขนาดเล็ก: เปลี่ยนตารางเป็นการ์ด
+
+   ================================= */
+
 @media (max-width: 700px) {
 
     body {
@@ -584,9 +616,17 @@ mark {
 
     }
 
+    .container {
+
+        width: 100%;
+
+    }
+
     .header {
 
         padding: 18px;
+
+        border-radius: 12px;
 
     }
 
@@ -596,47 +636,39 @@ mark {
 
     }
 
+    .header p {
+
+        font-size: 13px;
+
+    }
+
     .card {
 
-        padding: 8px;
+        padding: 12px;
 
     }
 
-    th, td {
+    .toolbar {
 
-        padding: 10px 4px;
-
-        font-size: 12px;
+        align-items: stretch;
 
     }
 
-    .status {
-
-        font-size: 10px;
-
-        padding: 4px 5px;
-
-    }
-
-    .action-buttons {
-
-        flex-direction: column;
-
-    }
-
-    .action-buttons button {
+    .toolbar button {
 
         width: 100%;
-
-        padding: 7px 3px;
-
-        font-size: 11px;
 
     }
 
     .search-grid {
 
         grid-template-columns: 1fr;
+
+    }
+
+    .search-panel {
+
+        padding: 12px;
 
     }
 
@@ -647,6 +679,262 @@ mark {
         padding: 11px 8px;
 
         font-size: 13px;
+
+        min-width: 0;
+
+    }
+
+    /* ซ่อนหัวตาราง */
+
+    table {
+
+        display: block;
+
+        width: 100%;
+
+    }
+
+    thead {
+
+        display: none;
+
+    }
+
+    tbody {
+
+        display: block;
+
+        width: 100%;
+
+    }
+
+    /* หนึ่งแถวเป็นหนึ่งการ์ด */
+
+    tbody tr {
+
+        display: block;
+
+        width: 100%;
+
+        background: #ffffff;
+
+        border: 1px solid #e2e8f0;
+
+        border-radius: 12px;
+
+        margin-bottom: 14px;
+
+        padding: 10px;
+
+        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+
+    }
+
+    tbody td {
+
+        display: flex;
+
+        align-items: flex-start;
+
+        justify-content: space-between;
+
+        gap: 10px;
+
+        width: 100%;
+
+        padding: 10px 4px;
+
+        border-bottom: 1px solid #f1f5f9;
+
+        font-size: 13px;
+
+        text-align: right;
+
+        min-width: 0;
+
+    }
+
+    tbody td::before {
+
+        font-weight: bold;
+
+        color: #475569;
+
+        text-align: left;
+
+        flex: 0 0 35%;
+
+    }
+
+    tbody td:nth-child(1)::before {
+
+        content: "ID";
+
+    }
+
+    tbody td:nth-child(2)::before {
+
+        content: "จำนวนเงิน";
+
+    }
+
+    tbody td:nth-child(3)::before {
+
+        content: "ชื่อผู้ยืม";
+
+    }
+
+    tbody td:nth-child(4)::before {
+
+        content: "สถานะ";
+
+    }
+
+    tbody td:nth-child(5)::before {
+
+        content: "วันที่ยืม";
+
+    }
+
+    /* ส่วนปุ่มจัดการอยู่ใต้การ์ด */
+
+    tbody td:nth-child(6) {
+
+        display: block;
+
+        padding: 12px 0 2px;
+
+        border-bottom: none;
+
+    }
+
+    tbody td:nth-child(6)::before {
+
+        content: "จัดการรายการ";
+
+        display: block;
+
+        margin-bottom: 10px;
+
+    }
+
+    .action-buttons {
+
+        display: grid;
+
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        gap: 7px;
+
+        width: 100%;
+
+    }
+
+    .action-buttons button {
+
+        width: 100%;
+
+        min-width: 0;
+
+        min-height: 44px;
+
+        padding: 8px 3px;
+
+        font-size: 12px;
+
+        border-radius: 7px;
+
+        white-space: normal;
+
+        overflow-wrap: anywhere;
+
+    }
+
+    .status {
+
+        font-size: 11px;
+
+        padding: 5px 7px;
+
+    }
+
+    .modal-content {
+
+        padding: 18px;
+
+        max-height: 90vh;
+
+        overflow-y: auto;
+
+    }
+
+    .modal-buttons {
+
+        flex-direction: column;
+
+    }
+
+    .modal-buttons button {
+
+        width: 100%;
+
+        min-height: 44px;
+
+    }
+
+}
+
+/* หน้าจอแคบมาก เช่น Split View */
+
+@media (max-width: 380px) {
+
+    body {
+
+        padding: 7px;
+
+    }
+
+    .header {
+
+        padding: 15px;
+
+    }
+
+    .header h1 {
+
+        font-size: 19px;
+
+    }
+
+    .card {
+
+        padding: 8px;
+
+    }
+
+    .action-buttons {
+
+        gap: 4px;
+
+    }
+
+    .action-buttons button {
+
+        font-size: 11px;
+
+        padding: 7px 2px;
+
+    }
+
+    tbody td {
+
+        font-size: 12px;
+
+    }
+
+    tbody td::before {
+
+        flex-basis: 32%;
 
     }
 
@@ -676,13 +964,9 @@ mark {
 
     </div>
 
-    <!-- เมนูแท็บ -->
-
     <div class="tabs">
 
-        <button class="tab-btn active"
-
-            id="listTab"
+        <button class="tab-btn active" id="listTab"
 
             onclick="showTab('list')">
 
@@ -690,9 +974,7 @@ mark {
 
         </button>
 
-        <button class="tab-btn"
-
-            id="searchTab"
+        <button class="tab-btn" id="searchTab"
 
             onclick="showTab('search')">
 
@@ -701,8 +983,6 @@ mark {
         </button>
 
     </div>
-
-    <!-- แท็บค้นหา -->
 
     <div class="search-panel" id="searchPanel">
 
@@ -714,15 +994,9 @@ mark {
 
                 <label for="searchItem">จำนวนเงิน / รายการ</label>
 
-                <input
+                <input type="text" id="searchItem"
 
-                    type="text"
-
-                    id="searchItem"
-
-                    placeholder="ค้นหาจำนวนเงิน..."
-
-                >
+                    placeholder="ค้นหาจำนวนเงิน...">
 
             </div>
 
@@ -730,15 +1004,9 @@ mark {
 
                 <label for="searchBorrower">ชื่อผู้ยืม</label>
 
-                <input
+                <input type="text" id="searchBorrower"
 
-                    type="text"
-
-                    id="searchBorrower"
-
-                    placeholder="ค้นหาชื่อผู้ยืม..."
-
-                >
+                    placeholder="ค้นหาชื่อผู้ยืม...">
 
             </div>
 
@@ -746,13 +1014,7 @@ mark {
 
                 <label for="dateFrom">วันที่ยืมตั้งแต่</label>
 
-                <input
-
-                    type="date"
-
-                    id="dateFrom"
-
-                >
+                <input type="date" id="dateFrom">
 
             </div>
 
@@ -760,13 +1022,7 @@ mark {
 
                 <label for="dateTo">วันที่ยืมถึง</label>
 
-                <input
-
-                    type="date"
-
-                    id="dateTo"
-
-                >
+                <input type="date" id="dateTo">
 
             </div>
 
@@ -787,8 +1043,6 @@ mark {
             </div>
 
         </div>
-
-        <!-- แสดงคำสั่งค้นหา -->
 
         <div class="search-command">
 
@@ -862,8 +1116,6 @@ mark {
 
 </div>
 
-<!-- หน้าต่างแก้ไขข้อมูล -->
-
 <div class="modal" id="editModal">
 
     <div class="modal-content">
@@ -912,11 +1164,7 @@ mark {
 
                 </button>
 
-                <button
-
-                    type="button"
-
-                    class="cancel-btn"
+                <button type="button" class="cancel-btn"
 
                     onclick="closeEdit()">
 
@@ -934,12 +1182,6 @@ mark {
 
 <script>
 
-// ================================
-
-// ตั้งค่าการเชื่อมต่อ Supabase
-
-// ================================
-
 const SUPABASE_URL =
 
 "https://sbrjlzphjphkztanuotk.supabase.co/rest/v1";
@@ -949,12 +1191,6 @@ const SUPABASE_KEY =
 "sb_publishable_nSphyPkszUtxSergR2fg5w_wlHmUcVt";
 
 const TABLE = "borrow";
-
-// ================================
-
-// ตัวแปรระบบค้นหา
-
-// ================================
 
 let currentTab = "list";
 
@@ -968,31 +1204,15 @@ let currentSearchTerms = {
 
 };
 
-// ================================
-
-// แสดง Error
-
-// ================================
-
 function showError(error) {
 
-    const errorBox = document.getElementById("error");
+    document.getElementById("error").style.display = "block";
 
-    const errorText = document.getElementById("errorText");
-
-    errorBox.style.display = "block";
-
-    errorText.textContent = error.message;
+    document.getElementById("errorText").textContent = error.message;
 
     console.error("Supabase Error:", error);
 
 }
-
-// ================================
-
-// ส่งคำขอไป Supabase
-
-// ================================
 
 async function supabaseRequest(url, options = {}) {
 
@@ -1050,12 +1270,6 @@ async function supabaseRequest(url, options = {}) {
 
 }
 
-// ================================
-
-// เปลี่ยนแท็บ
-
-// ================================
-
 function showTab(tab) {
 
     currentTab = tab;
@@ -1094,14 +1308,6 @@ function showTab(tab) {
 
 }
 
-// ================================
-
-// สร้างเวลาเริ่มต้นและสิ้นสุดของวัน
-
-// ใช้เขตเวลาท้องถิ่นของอุปกรณ์
-
-// ================================
-
 function dateBoundary(dateString, nextDay = false) {
 
     if (!dateString) return null;
@@ -1124,25 +1330,11 @@ function dateBoundary(dateString, nextDay = false) {
 
 }
 
-// ================================
-
-// สร้าง URL สำหรับค้นหา
-
-// ให้ฐานข้อมูลเป็นผู้กรองข้อมูล
-
-// ================================
-
 function buildSearchURL() {
 
     const params = new URLSearchParams();
 
-    params.set(
-
-        "select",
-
-        "id,item,borrower,status,created_at"
-
-    );
+    params.set("select", "id,item,borrower,status,created_at");
 
     params.set("order", "id.desc");
 
@@ -1166,23 +1358,17 @@ function buildSearchURL() {
 
         document.getElementById("searchStatus").value;
 
-    // ค้นหา item ด้วย ilike
-
     if (item) {
 
         params.set("item", `ilike.*${item}*`);
 
     }
 
-    // ค้นหา borrower ด้วย ilike
-
     if (borrower) {
 
         params.set("borrower", `ilike.*${borrower}*`);
 
     }
-
-    // วันที่เริ่มต้น
 
     if (dateFrom) {
 
@@ -1196,10 +1382,6 @@ function buildSearchURL() {
 
     }
 
-    // วันที่สิ้นสุด
-
-    // ใช้ lt ของวันถัดไป เพื่อรวมข้อมูลทั้งวัน
-
     if (dateTo) {
 
         params.set(
@@ -1212,8 +1394,6 @@ function buildSearchURL() {
 
     }
 
-    // สถานะ
-
     if (status) {
 
         params.set("status", `eq.${status}`);
@@ -1223,12 +1403,6 @@ function buildSearchURL() {
     return `${SUPABASE_URL}/${TABLE}?${params.toString()}`;
 
 }
-
-// ================================
-
-// หน่วงเวลาค้นหา 0.3 วินาที
-
-// ================================
 
 function scheduleSearch() {
 
@@ -1246,12 +1420,6 @@ function scheduleSearch() {
 
 }
 
-// ================================
-
-// เชื่อมเหตุการณ์ช่องค้นหา
-
-// ================================
-
 [
 
     "searchItem",
@@ -1268,27 +1436,17 @@ function scheduleSearch() {
 
     document.getElementById(id).addEventListener(
 
-        "input",
-
-        scheduleSearch
+        "input", scheduleSearch
 
     );
 
     document.getElementById(id).addEventListener(
 
-        "change",
-
-        scheduleSearch
+        "change", scheduleSearch
 
     );
 
 });
-
-// ================================
-
-// ไฮไลต์ข้อความที่ตรงกับคำค้น
-
-// ================================
 
 function appendHighlightedText(cell, value, keyword) {
 
@@ -1318,11 +1476,7 @@ function appendHighlightedText(cell, value, keyword) {
 
         cell.appendChild(
 
-            document.createTextNode(
-
-                text.slice(start, index)
-
-            )
+            document.createTextNode(text.slice(start, index))
 
         );
 
@@ -1349,12 +1503,6 @@ function appendHighlightedText(cell, value, keyword) {
     );
 
 }
-
-// ================================
-
-// แสดงข้อมูลในตาราง
-
-// ================================
 
 function renderData(data, highlight = false) {
 
@@ -1390,15 +1538,11 @@ function renderData(data, highlight = false) {
 
         const tr = document.createElement("tr");
 
-        // ID
-
         const idCell = document.createElement("td");
 
         idCell.textContent = row.id ?? "-";
 
         tr.appendChild(idCell);
-
-        // จำนวนเงิน / รายการ
 
         const itemCell = document.createElement("td");
 
@@ -1414,8 +1558,6 @@ function renderData(data, highlight = false) {
 
         tr.appendChild(itemCell);
 
-        // ผู้ยืม
-
         const borrowerCell = document.createElement("td");
 
         appendHighlightedText(
@@ -1429,8 +1571,6 @@ function renderData(data, highlight = false) {
         );
 
         tr.appendChild(borrowerCell);
-
-        // สถานะ
 
         const statusCell = document.createElement("td");
 
@@ -1452,8 +1592,6 @@ function renderData(data, highlight = false) {
 
         tr.appendChild(statusCell);
 
-        // วันที่ยืม
-
         const dateCell = document.createElement("td");
 
         dateCell.textContent = row.created_at
@@ -1464,15 +1602,11 @@ function renderData(data, highlight = false) {
 
         tr.appendChild(dateCell);
 
-        // ปุ่มจัดการ
-
         const actionCell = document.createElement("td");
 
         const actions = document.createElement("div");
 
         actions.className = "action-buttons";
-
-        // แก้ไข
 
         const editBtn = document.createElement("button");
 
@@ -1480,15 +1614,9 @@ function renderData(data, highlight = false) {
 
         editBtn.textContent = "แก้ไข";
 
-        editBtn.addEventListener("click", () => {
-
-            openEdit(row);
-
-        });
+        editBtn.addEventListener("click", () => openEdit(row));
 
         actions.appendChild(editBtn);
-
-        // คืนแล้ว
 
         const returnBtn = document.createElement("button");
 
@@ -1505,8 +1633,6 @@ function renderData(data, highlight = false) {
         });
 
         actions.appendChild(returnBtn);
-
-        // ลบ
 
         const deleteBtn = document.createElement("button");
 
@@ -1532,12 +1658,6 @@ function renderData(data, highlight = false) {
 
 }
 
-// ================================
-
-// โหลดข้อมูลทั้งหมด
-
-// ================================
-
 async function loadData() {
 
     const errorBox = document.getElementById("error");
@@ -1562,11 +1682,7 @@ async function loadData() {
 
             `${SUPABASE_URL}/${TABLE}?select=id,item,borrower,status,created_at&order=id.desc`,
 
-            {
-
-                method: "GET"
-
-            }
+            { method: "GET" }
 
         );
 
@@ -1594,12 +1710,6 @@ async function loadData() {
 
 }
 
-// ================================
-
-// ค้นหาข้อมูลจากฐานข้อมูล
-
-// ================================
-
 async function searchData() {
 
     const errorBox = document.getElementById("error");
@@ -1626,8 +1736,6 @@ async function searchData() {
 
     const url = buildSearchURL();
 
-    // แสดงคำสั่งที่ส่งไป Supabase
-
     queryDisplay.textContent = `GET ${url}`;
 
     message.textContent = "กำลังค้นหาข้อมูล...";
@@ -1640,17 +1748,11 @@ async function searchData() {
 
     try {
 
-        const data = await supabaseRequest(
+        const data = await supabaseRequest(url, {
 
-            url,
+            method: "GET"
 
-            {
-
-                method: "GET"
-
-            }
-
-        );
+        });
 
         if (!Array.isArray(data)) {
 
@@ -1682,12 +1784,6 @@ async function searchData() {
 
 }
 
-// ================================
-
-// ปุ่มรีเฟรช
-
-// ================================
-
 function refreshData() {
 
     if (currentTab === "search") {
@@ -1704,19 +1800,11 @@ function refreshData() {
 
 }
 
-// ================================
-
-// เปิดฟอร์มแก้ไข
-
-// ================================
-
 function openEdit(row) {
 
     document.getElementById("editId").value = row.id;
 
-    document.getElementById("editItem").value =
-
-        row.item ?? "";
+    document.getElementById("editItem").value = row.item ?? "";
 
     document.getElementById("editBorrower").value =
 
@@ -1730,23 +1818,11 @@ function openEdit(row) {
 
 }
 
-// ================================
-
-// ปิดฟอร์มแก้ไข
-
-// ================================
-
 function closeEdit() {
 
     document.getElementById("editModal").style.display = "none";
 
 }
-
-// ================================
-
-// บันทึกการแก้ไข
-
-// ================================
 
 document.getElementById("editForm").addEventListener(
 
@@ -1836,12 +1912,6 @@ document.getElementById("editForm").addEventListener(
 
 );
 
-// ================================
-
-// เปลี่ยนสถานะเป็นคืนแล้ว
-
-// ================================
-
 async function markReturned(id) {
 
     if (!confirm("ยืนยันว่ารายการนี้คืนเงินแล้วใช่หรือไม่?")) {
@@ -1888,12 +1958,6 @@ async function markReturned(id) {
 
 }
 
-// ================================
-
-// ลบข้อมูล
-
-// ================================
-
 async function deleteRecord(id) {
 
     const confirmed = confirm(
@@ -1906,11 +1970,7 @@ async function deleteRecord(id) {
 
     );
 
-    if (!confirmed) {
-
-        return;
-
-    }
+    if (!confirmed) return;
 
     try {
 
@@ -1943,12 +2003,6 @@ async function deleteRecord(id) {
     }
 
 }
-
-// ================================
-
-// โหลดข้อมูลเมื่อเปิดเว็บไซต์
-
-// ================================
 
 loadData();
 
